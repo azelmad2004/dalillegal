@@ -13,7 +13,11 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
-GENERATED_DIR = BASE_DIR / "generated_docs"
+
+# Vercel: seul /tmp est accessible en écriture
+GENERATED_DIR = Path(
+    os.environ.get("GENERATED_DIR", "/tmp/generated_docs")
+)
 GENERATED_DIR.mkdir(parents=True, exist_ok=True)
 
 CATEGORIES = [
