@@ -1,172 +1,460 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dalil Legal — DalilLegal.ma | Intelligence Juridique Marocaine</title>
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dalil-api-url" content="http://localhost:8000">
+  <title>Dalil Legal — Intelligence Juridique Marocaine | dalillegal.ma</title>
+  <meta name="description" content="Plateforme marocaine d'intelligence juridique : assistant IA multilingue (Français, Arabe, Darija), guides juridiques sourcés et modèles d'actes.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header></header>
 
 <main>
-  <section class="page-hero">
-    <div class="hero-split-grid">
+  <!-- B. HERO SECTION -->
+  <section class="dl-hero" aria-label="Présentation de Dalil Legal">
+    <div class="dl-hero-grid">
       <div>
-        <div class="page-tag">
-          <span class="tag-pulse-dot"></span>
-          <span data-i18n="homeHeroTag">Premier Système IA Dédié au Droit Marocain Positif</span>
+        <span class="dl-eyebrow">INTELLIGENCE JURIDIQUE MAROCAINE</span>
+        <h1 class="dl-hero-title">Comprenez vos droits. Prenez les bonnes décisions.</h1>
+        <p class="dl-hero-desc">
+          Dalil Legal accompagne les citoyens, salariés, locataires, entrepreneurs et entreprises au Maroc avec des guides juridiques structurés, des modèles de documents et un assistant d'orientation juridique en Français, Arabe et Darija.
+        </p>
+        <div class="dl-hero-actions">
+          <a class="btn" href="chat.html" id="btnHeroChat">
+            <span>Consulter l'assistant juridique</span>
+          </a>
+          <a class="btn ghost" href="guides.html" id="btnHeroGuides">
+            <span>Explorer les guides</span>
+          </a>
         </div>
-        <h1 data-i18n="homeHeroH1">Comprenez Vos Droits, Sécurisez Vos Démarches.</h1>
-        <p data-i18n="homeHeroSub">Consultations juridiques instantanées, analyses conformes au Code du Travail (Loi 65-99), baux d'habitation et commerciaux. Disponible en Darija, Arabe, Français et Anglais.</p>
-        <div style="display:flex;gap:1rem;flex-wrap:wrap">
-          <a class="btn" href="login.html" id="btnHeroChat">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span data-i18n="btnHeroChat">Poser une Question Juridique</span>
-          </a>
-          <a class="btn ghost" href="droit-travail.html" id="btnHeroGuides">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span data-i18n="btnHeroGuides">Consulter les Guides Juridiques</span>
-          </a>
+        <div class="dl-trust-row">
+          <span class="dl-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Références au droit positif marocain</span>
+          </span>
+          <span class="dl-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>FR · العربية · الدارجة المغربية</span>
+          </span>
+          <span class="dl-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Information juridique sourcée</span>
+          </span>
         </div>
       </div>
-      <!-- iPhone Mockup Image — Aperçu Mobile Dalil Legal -->
-      <div class="hero-phone-wrap">
-        <div class="iphone-glow"></div>
-        <img src="assets/iphone.png" alt="Dalil Legal sur iPhone" class="hero-iphone-img">
+
+      <div class="dl-hero-visual">
+        <div class="dl-hero-frame">
+          <img src="assets/hero section.jfif" alt="Architecture et environnement juridique au Maroc" loading="eager">
+          <div class="dl-hero-overlay"></div>
+        </div>
+        <div class="dl-floating-card dl-floating-card--top">
+          <div class="dl-floating-label">SOURCES VÉRIFIÉES</div>
+          <div class="dl-floating-text">Textes issus du Bulletin Officiel du Royaume du Maroc</div>
+        </div>
+        <div class="dl-floating-card dl-floating-card--bottom">
+          <div class="dl-floating-label">TRANSPARENCE</div>
+          <div class="dl-floating-text">Orientation informative — ne remplace pas l'avis d'un avocat</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="page-container">
-    <div style="text-align:center;margin-bottom:3.5rem">
-      <span class="page-tag">
-        <span class="tag-pulse-dot"></span>
-        <span data-i18n="homeDomainsTag">Expertise Multi-Disciplinaire</span>
-      </span>
-      <h2 data-i18n="homeDomainsH2" style="font-size:clamp(1.9rem,3.4vw,2.8rem)">Les Domaines Juridiques Majeurs au Maroc</h2>
-      <p data-i18n="homeDomainsSub" style="color:var(--text-muted);max-width:40rem;margin:.7rem auto 0;font-size:1.05rem">Guides complets, textes de lois consolidés et modèles d'actes conformes aux Dahirs et jurisprudence de la Cour de Cassation.</p>
+  <!-- C. LEGAL DOMAINS (8 DOMAINS) -->
+  <section class="dl-section dl-section-ivory" id="domaines" aria-labelledby="domains-heading">
+    <div class="dl-container">
+      <div class="dl-section-head">
+        <div>
+          <span class="dl-eyebrow">DOMAINES JURIDIQUES</span>
+          <h2 class="dl-section-title" id="domains-heading">Branches du droit couvertes</h2>
+          <p class="dl-section-sub">Accédez aux fiches pratiques, textes de référence et démarches pour chaque domaine du droit marocain.</p>
+        </div>
+        <a href="domaines.html" class="btn ghost btn-sm">Voir tous les domaines</a>
+      </div>
+
+      <div class="dl-domains-grid">
+        <!-- 1. Droit du travail -->
+        <article class="dl-domain-card">
+          <div class="dl-domain-img-wrap">
+            <img src="assets/Business meeting.jfif" alt="Professionnels et relations de travail au Maroc" loading="lazy">
+            <span class="dl-domain-badge">Loi 65-99</span>
+          </div>
+          <div class="dl-domain-body">
+            <div class="dl-domain-head">
+              <span class="dl-domain-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </span>
+              <h3 class="dl-domain-title">Droit du travail</h3>
+            </div>
+            <p class="dl-domain-desc">Contrats CDI/CDD, procédure d'écoute préalable, licenciement, préavis et indemnités légales.</p>
+            <a href="droit-travail.html" class="dl-domain-link">Explorer →</a>
+          </div>
+        </article>
+
+        <!-- 2. Droit immobilier -->
+        <article class="dl-domain-card">
+          <div class="dl-domain-img-wrap">
+            <img src="assets/Rental property.jfif" alt="Logement et baux d'habitation au Maroc" loading="lazy">
+            <span class="dl-domain-badge">Loi 67-12</span>
+          </div>
+          <div class="dl-domain-body">
+            <div class="dl-domain-head">
+              <span class="dl-domain-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </span>
+              <h3 class="dl-domain-title">Droit immobilier</h3>
+            </div>
+            <p class="dl-domain-desc">Baux d'habitation, dépôt de garantie, révision du loyer, impayés et copropriété.</p>
+            <a href="baux-habitation.html" class="dl-domain-link">Explorer →</a>
+          </div>
+        </article>
+
+        <!-- 3. Droit de la famille -->
+        <article class="dl-domain-card">
+          <div class="dl-domain-img-wrap">
+            <img src="assets/Family illustration.jfif" alt="Droit de la famille et Moudawana" loading="lazy">
+            <span class="dl-domain-badge">Loi 70-03</span>
+          </div>
+          <div class="dl-domain-body">
+            <div class="dl-domain-head">
+              <span class="dl-domain-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </span>
+              <h3 class="dl-domain-title">Droit de la famille</h3>
+            </div>
+            <p class="dl-domain-desc">Mariage, divorce Chiqaq, pension alimentaire (Nafâqa), garde des enfants et état civil.</p>
+            <a href="droit-famille.html" class="dl-domain-link">Explorer →</a>
+          </div>
+        </article>
+
+        <!-- 4. Droit commercial -->
+        <article class="dl-domain-card">
+          <div class="dl-domain-img-wrap">
+            <img src="assets/Moroccan city photography.jfif" alt="Activité commerciale et baux commerciaux au Maroc" loading="lazy">
+            <span class="dl-domain-badge">Loi 49-16</span>
+          </div>
+          <div class="dl-domain-body">
+            <div class="dl-domain-head">
+              <span class="dl-domain-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+              </span>
+              <h3 class="dl-domain-title">Droit commercial</h3>
+            </div>
+            <p class="dl-domain-desc">Baux commerciaux, fonds de commerce, indemnité d'éviction et recouvrement de créances.</p>
+            <a href="baux-commerciaux.html" class="dl-domain-link">Explorer →</a>
+          </div>
+        </article>
+
+        <!-- 5. Droit des sociétés -->
+        <article class="dl-domain-card">
+          <div class="dl-domain-img-wrap">
+            <img src="assets/Lawyer portrait.jfif" alt="Création et gouvernance des sociétés au Maroc" loading="lazy">
+            <span class="dl-domain-badge">Lois 17-95 / 5-96</span>
+          </div>
+          <div class="dl-domain-body">
+            <div class="dl-domain-head">
+              <span class="dl-domain-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+              </span>
+              <h3 class="dl-domain-title">Droit des sociétés</h3>
+            </div>
+            <p class="dl-domain-desc">Création de SARL et SARL-AU, statuts, certificat négatif OMPIC et assemblées générales.</p>
+            <a href="droit-societes.html" class="dl-domain-link">Explorer →</a>
+          </div>
+        </article>
+
+        <!-- 6. Droit de la consommation -->
+        <article class="dl-domain-card">
+          <div class="dl-domain-img-wrap">
+            <img src="assets/Legal documents.jfif" alt="Protection du consommateur et contrats" loading="lazy">
+            <span class="dl-domain-badge">Loi 31-08</span>
+          </div>
+          <div class="dl-domain-body">
+            <div class="dl-domain-head">
+              <span class="dl-domain-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+              </span>
+              <h3 class="dl-domain-title">Droit de la consommation</h3>
+            </div>
+            <p class="dl-domain-desc">Garantie légale, clauses abusives, droit de rétractation et crédit à la consommation.</p>
+            <a href="domaines.html#consommation" class="dl-domain-link">Explorer →</a>
+          </div>
+        </article>
+
+        <!-- 7. Droit administratif -->
+        <article class="dl-domain-card">
+          <div class="dl-domain-img-wrap">
+            <img src="assets/Moroccan courthouse.jfif" alt="Institutions et justice administrative au Maroc" loading="lazy">
+            <span class="dl-domain-badge">Justice Adm.</span>
+          </div>
+          <div class="dl-domain-body">
+            <div class="dl-domain-head">
+              <span class="dl-domain-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
+              </span>
+              <h3 class="dl-domain-title">Droit administratif</h3>
+            </div>
+            <p class="dl-domain-desc">Recours pour excès de pouvoir, marchés publics, motivation des décisions administratives.</p>
+            <a href="domaines.html#administratif" class="dl-domain-link">Explorer →</a>
+          </div>
+        </article>
+
+        <!-- 8. Droit pénal -->
+        <article class="dl-domain-card">
+          <div class="dl-domain-img-wrap">
+            <img src="assets/Morocco map.jfif" alt="Juridictions pénales au Maroc" loading="lazy">
+            <span class="dl-domain-badge">Code Pénal</span>
+          </div>
+          <div class="dl-domain-body">
+            <div class="dl-domain-head">
+              <span class="dl-domain-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <h3 class="dl-domain-title">Droit pénal</h3>
+            </div>
+            <p class="dl-domain-desc">Dépôt de plainte, garde à vue, droits de la défense et procédure pénale marocaine.</p>
+            <a href="domaines.html#penal" class="dl-domain-link">Explorer →</a>
+          </div>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <div class="grid-3" style="margin-bottom:4.5rem">
-      <div class="luxury-card">
-        <div class="card-top-row">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          </div>
-          <span class="card-badge-pill">Loi 65-99</span>
-        </div>
-        <h3 data-i18n="cardWorkTitle">Droit du Travail (Loi 65-99)</h3>
-        <p data-i18n="cardWorkDesc">Licenciement abusif, indemnités de préavis (Art. 43), barème légal d'ancienneté (Art. 53), procédure d'écoute préalable (Art. 62) et conciliation devant l'Inspecteur du Travail.</p>
-        <a href="droit-travail.html" class="card-cta-link">
-          <span data-i18n="cardLinkMore">Consulter le guide complet</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
-      <div class="luxury-card">
-        <div class="card-top-row">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <span class="card-badge-pill">Loi 67-12</span>
-        </div>
-        <h3 data-i18n="cardRentTitle">Baux d'Habitation (Loi 67-12)</h3>
-        <p data-i18n="cardRentDesc">Contrat écrit obligatoire, caution plafonnée à 2 mois (Art. 7), révision triennale à 8% (Art. 31), mise en demeure pour impayés de 15 jours et procédure d'expulsion.</p>
-        <a href="baux-habitation.html" class="card-cta-link">
-          <span data-i18n="cardLinkMore">Consulter le guide complet</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
-      <div class="luxury-card">
-        <div class="card-top-row">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          </div>
-          <span class="card-badge-pill">Loi 49-16</span>
-        </div>
-        <h3 data-i18n="cardCommTitle">Baux Commerciaux (Loi 49-16)</h3>
-        <p data-i18n="cardCommDesc">Propriété commerciale après 2 ans de bail écrit, indemnité d'éviction égale à la valeur du fonds (Art. 7), révision à 10% et conditions d'expulsion sans indemnité.</p>
-        <a href="baux-commerciaux.html" class="card-cta-link">
-          <span data-i18n="cardLinkMore">Consulter le guide complet</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
-      <div class="luxury-card">
-        <div class="card-top-row">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <span class="card-badge-pill">Loi 70-03</span>
-        </div>
-        <h3 data-i18n="cardFamilyTitle">Droit de la Famille (Moudawana)</h3>
-        <p data-i18n="cardFamilyDesc">Divorce pour discorde (Talaq Chiqaq - Art. 94-97), pension alimentaire (Nafâqa - Art. 187), garde des enfants (Hadana) et liquidation des droits financiers (Mout'â).</p>
-        <a href="droit-famille.html" class="card-cta-link">
-          <span data-i18n="cardLinkMore">Consulter le guide complet</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
-      <div class="luxury-card">
-        <div class="card-top-row">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
-          <span class="card-badge-pill">Lois 17-95/5-96</span>
-        </div>
-        <h3 data-i18n="cardCompTitle">Création de Sociétés (Lois 17-95/5-96)</h3>
-        <p data-i18n="cardCompDesc">SARL sans capital minimum requis (Loi 21-05), SARL-AU, statuts, certificat négatif OMPIC, approbation des comptes annuels et cession de parts sociales (Art. 56).</p>
-        <a href="droit-societes.html" class="card-cta-link">
-          <span data-i18n="cardLinkMore">Consulter le guide complet</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
-      <div class="luxury-card">
-        <div class="card-top-row">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <span class="card-badge-pill">1 788 Modèles</span>
-        </div>
-        <h3 data-i18n="cardDocsTitle">Générateur d'Actes & Mises en Demeure</h3>
-        <p data-i18n="cardDocsDesc">Modèles officiels téléchargeables : mise en demeure d'impayés, contrat de bail type, convocation d'écoute préalable et reçu pour solde de tout compte.</p>
-        <a href="modeles-actes.html" class="card-cta-link">
-          <span data-i18n="cardLinkDocs">Accéder aux modèles</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- Section Chiffres Clés Bento Style Forlik -->
-    <div class="bento-stats-box">
-      <div class="grid-4" style="text-align:center">
+  <!-- D. AI LEGAL ASSISTANT -->
+  <section class="dl-section dl-section-white" id="assistant" aria-labelledby="assistant-heading">
+    <div class="dl-container">
+      <div class="dl-assistant-grid">
         <div>
-          <div class="bento-stat-num" data-i18n="homeStat1Val">100%</div>
-          <div style="font-weight:700;margin-top:.5rem;font-size:1.02rem" data-i18n="homeStat1Title">Droit Positif Marocain</div>
-          <p style="font-size:.88rem;color:var(--text-muted);margin-top:.25rem" data-i18n="homeStat1Desc">Citations strictes du Bulletin Officiel</p>
+          <span class="dl-eyebrow">ASSISTANT JURIDIQUE IA</span>
+          <h2 class="dl-section-title" id="assistant-heading">Posez votre question juridique en langage naturel</h2>
+          <p class="dl-section-sub">
+            Sélectionnez une question d'exemple pour voir comment l'assistant structure les textes applicables et les démarches. L'interaction en direct s'effectue via notre espace de consultation connecté au backend API.
+          </p>
+
+          <div class="dl-lang-pills">
+            <span class="dl-lang-pill">Français juridique</span>
+            <span class="dl-lang-pill">العربية الفصحى</span>
+            <span class="dl-lang-pill">الدارجة المغربية</span>
+          </div>
+
+          <div class="dl-example-list" id="assistantExamples">
+            <button type="button" class="dl-example-btn active" data-q="0">
+              <span>Quelles sont les règles du dépôt de garantie pour un bail d'habitation ?</span>
+              <span>FR</span>
+            </button>
+            <button type="button" class="dl-example-btn" data-q="1">
+              <span>كيفاش كيتحسب التعويض عن الطرد التعسفي في مدونة الشغل؟</span>
+              <span>Darija</span>
+            </button>
+            <button type="button" class="dl-example-btn" data-q="2">
+              <span>ما هي الوثائق المطلوبة لتأسيس شركة ذات مسؤولية محدودة SARL؟</span>
+              <span>AR</span>
+            </button>
+          </div>
+
+          <a href="chat.html" class="btn">Ouvrir l'assistant juridique →</a>
+
+          <div class="dl-disclaimer-box">
+            <strong>Information importante :</strong> Les réponses de l'assistant sont fournies à titre purement informatif. Elles ne constituent pas un conseil juridique personnalisé et ne remplacent pas la consultation d'un avocat inscrit au Barreau.
+          </div>
         </div>
-        <div>
-          <div class="bento-stat-num" data-i18n="homeStat2Val">4 Langues</div>
-          <div style="font-weight:700;margin-top:.5rem;font-size:1.02rem" data-i18n="homeStat2Title">Darija, Arabe, Français, En</div>
-          <p style="font-size:.88rem;color:var(--text-muted);margin-top:.25rem" data-i18n="homeStat2Desc">Alphabet arabe ou Arabizi (3/7/9)</p>
-        </div>
-        <div>
-          <div class="bento-stat-num" data-i18n="homeStat3Val">Gratuit</div>
-          <div style="font-weight:700;margin-top:.5rem;font-size:1.02rem" data-i18n="homeStat3Title">Modèles & Guides</div>
-          <p style="font-size:.88rem;color:var(--text-muted);margin-top:.25rem" data-i18n="homeStat3Desc">Accès immédiat et consultation libre</p>
-        </div>
-        <div>
-          <div class="bento-stat-num" data-i18n="homeStat4Val">120B</div>
-          <div style="font-weight:700;margin-top:.5rem;font-size:1.02rem" data-i18n="homeStat4Title">Modèle IA Spécialisé</div>
-          <p style="font-size:.88rem;color:var(--text-muted);margin-top:.25rem" data-i18n="homeStat4Desc">Raisonnement juridique de haut niveau</p>
+
+        <div class="dl-chat-preview">
+          <div class="dl-chat-preview-bar">
+            <span>Aperçu de l'interface — Dalil Legal Assistant</span>
+            <span style="color:#B69A63;font-size:0.74rem">API Ready</span>
+          </div>
+          <div class="dl-chat-preview-body">
+            <div class="dl-chat-q" id="previewQuestion">
+              Quelles sont les règles du dépôt de garantie pour un bail d'habitation ?
+            </div>
+            <div class="dl-chat-a" id="previewAnswer">
+              <strong>Cadre juridique (Aperçu informatif) :</strong> En vertu de l'article 7 de la Loi n° 67-12 relative aux baux d'habitation, le dépôt de garantie ne peut excéder l'équivalent de deux mois de loyer et doit être restitué dans le délai légal suivant la restitution des clés. Pour une analyse de votre contrat spécifique, connectez-vous à l'assistant.
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- E. LEGAL GUIDES -->
+  <section class="dl-section dl-section-ivory" id="guides" aria-labelledby="guides-heading">
+    <div class="dl-container">
+      <div class="dl-section-head">
+        <div>
+          <span class="dl-eyebrow">GUIDES &amp; ARTICLES</span>
+          <h2 class="dl-section-title" id="guides-heading">Guides juridiques de référence</h2>
+          <p class="dl-section-sub">Synthèses pédagogiques appuyées sur les textes législatifs marocains avec date de vérification des sources.</p>
+        </div>
+        <a href="guides.html" class="btn ghost btn-sm">Tous les guides</a>
+      </div>
+
+      <div class="dl-filter-bar" id="guideFilters">
+        <button type="button" class="dl-filter-btn active" data-cat="all">Tous</button>
+        <button type="button" class="dl-filter-btn" data-cat="travail">Droit du travail</button>
+        <button type="button" class="dl-filter-btn" data-cat="immobilier">Immobilier</button>
+        <button type="button" class="dl-filter-btn" data-cat="famille">Famille</button>
+        <button type="button" class="dl-filter-btn" data-cat="societes">Sociétés</button>
+      </div>
+
+      <div class="dl-guides-grid" id="guidesGrid">
+        <article class="dl-guide-card" data-cat="travail">
+          <div class="dl-guide-thumb">
+            <img src="assets/Business meeting.jfif" alt="Guide procédure de licenciement au Maroc" loading="lazy">
+          </div>
+          <div class="dl-guide-body">
+            <div class="dl-guide-meta">
+              <span class="dl-guide-cat">Droit du travail</span>
+              <span>Vérifié : Loi 65-99 · 6 min</span>
+            </div>
+            <h3 style="font-size:1.05rem">Procédure d'écoute préalable et licenciement</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted)">Comprendre les articles 62 à 65 du Code du Travail, les délais légaux et le rôle de l'Inspecteur du Travail.</p>
+            <a href="droit-travail.html" class="dl-domain-link">Lire le guide →</a>
+          </div>
+        </article>
+
+        <article class="dl-guide-card" data-cat="immobilier">
+          <div class="dl-guide-thumb">
+            <img src="assets/Rental property.jfif" alt="Guide contrat de bail d'habitation au Maroc" loading="lazy">
+          </div>
+          <div class="dl-guide-body">
+            <div class="dl-guide-meta">
+              <span class="dl-guide-cat">Droit immobilier</span>
+              <span>Vérifié : Loi 67-12 · 5 min</span>
+            </div>
+            <h3 style="font-size:1.05rem">Bail d'habitation : droits du locataire et du bailleur</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted)">Contrat écrit, état des lieux, plafonnement de la caution et révision triennale du loyer.</p>
+            <a href="baux-habitation.html" class="dl-domain-link">Lire le guide →</a>
+          </div>
+        </article>
+
+        <article class="dl-guide-card" data-cat="societes">
+          <div class="dl-guide-thumb">
+            <img src="assets/Legal documents.jfif" alt="Guide création de société SARL au Maroc" loading="lazy">
+          </div>
+          <div class="dl-guide-body">
+            <div class="dl-guide-meta">
+              <span class="dl-guide-cat">Droit des sociétés</span>
+              <span>Vérifié : Loi 5-96 · 7 min</span>
+            </div>
+            <h3 style="font-size:1.05rem">Créer une SARL ou SARL-AU au Maroc</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted)">Étapes clés auprès de l'OMPIC et du CRI, rédaction des statuts et immatriculation au Registre du Commerce.</p>
+            <a href="droit-societes.html" class="dl-domain-link">Lire le guide →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. DOCUMENT GENERATOR -->
+  <section class="dl-section dl-section-white" id="documents" aria-labelledby="docs-heading">
+    <div class="dl-container">
+      <div class="dl-section-head">
+        <div>
+          <span class="dl-eyebrow">MODÈLES DE DOCUMENTS</span>
+          <h2 class="dl-section-title" id="docs-heading">Générateur de modèles d'actes et courriers</h2>
+          <p class="dl-section-sub">Modèles structurés à personnaliser et relire avant usage. Ces modèles génériques ne sont pas des actes officiels certifiés.</p>
+        </div>
+        <a href="modeles-actes.html" class="btn ghost btn-sm">Accéder aux modèles</a>
+      </div>
+
+      <div class="dl-docs-grid">
+        <div class="dl-doc-card">
+          <span class="dl-guide-cat">Travail</span>
+          <h3 style="font-size:0.96rem">Documents d'emploi</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);flex:1">Convocation à entretien préalable, attestation de travail, démission.</p>
+          <a href="modeles-actes.html" class="dl-domain-link">Préparer →</a>
+        </div>
+        <div class="dl-doc-card">
+          <span class="dl-guide-cat">Immobilier</span>
+          <h3 style="font-size:0.96rem">Contrats de bail</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);flex:1">Modèle de bail d'habitation (Loi 67-12) et état des lieux contradictoire.</p>
+          <a href="modeles-actes.html" class="dl-domain-link">Préparer →</a>
+        </div>
+        <div class="dl-doc-card">
+          <span class="dl-guide-cat">Contentieux</span>
+          <h3 style="font-size:0.96rem">Mises en demeure</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);flex:1">Mise en demeure pour loyers impayés ou inexécution contractuelle.</p>
+          <a href="modeles-actes.html" class="dl-domain-link">Préparer →</a>
+        </div>
+        <div class="dl-doc-card">
+          <span class="dl-guide-cat">Entreprise</span>
+          <h3 style="font-size:0.96rem">Actes de société</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);flex:1">Projet de statuts SARL, procès-verbal d'assemblée générale.</p>
+          <a href="modeles-actes.html" class="dl-domain-link">Préparer →</a>
+        </div>
+        <div class="dl-doc-card">
+          <span class="dl-guide-cat">Administration</span>
+          <h3 style="font-size:0.96rem">Demandes administratives</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);flex:1">Demandes de motivation de décision ou réclamations écrites.</p>
+          <a href="modeles-actes.html" class="dl-domain-link">Préparer →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. HOW IT WORKS -->
+  <section class="dl-section dl-section-ivory" aria-labelledby="how-heading">
+    <div class="dl-container">
+      <div style="margin-bottom:2rem">
+        <span class="dl-eyebrow">MÉTHODOLOGIE</span>
+        <h2 class="dl-section-title" id="how-heading">Comment fonctionne Dalil Legal</h2>
+      </div>
+
+      <div class="dl-steps-grid">
+        <div class="dl-step-card">
+          <div class="dl-step-num">01 / QUESTION</div>
+          <h3 style="font-size:1.08rem;margin-bottom:0.5rem">1. Posez votre question</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted)">Décrivez votre situation en Français, en Arabe ou en Darija marocaine avec vos propres mots.</p>
+        </div>
+        <div class="dl-step-card">
+          <div class="dl-step-num">02 / ANALYSE</div>
+          <h3 style="font-size:1.08rem;margin-bottom:0.5rem">2. Comprenez votre situation</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted)">Obtenez une explication structurée des règles applicables, des délais et des points d'attention.</p>
+        </div>
+        <div class="dl-step-card">
+          <div class="dl-step-num">03 / ORIENTATION</div>
+          <h3 style="font-size:1.08rem;margin-bottom:0.5rem">3. Consultez les sources et démarches</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted)">Vérifiez les textes législatifs cités et préparez vos démarches ou votre rendez-vous avec un professionnel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. TRUST & TRANSPARENCY -->
+  <section class="dl-section dl-section-navy" aria-labelledby="trust-heading">
+    <div class="dl-container">
+      <div class="dl-section-head">
+        <div>
+          <span class="dl-eyebrow">CONFIANCE &amp; TRANSPARENCE</span>
+          <h2 class="dl-section-title" id="trust-heading">Rigueur juridique et protection de vos données</h2>
+        </div>
+        <a href="contact.html" class="btn btn-sm">Nous contacter</a>
+      </div>
+
+      <div class="dl-trust-grid">
+        <div class="dl-trust-box">
+          <h3>Transparence des sources</h3>
+          <p>Les informations s'appuient sur les textes publiés au Bulletin Officiel du Royaume du Maroc, avec indication des références lorsqu'elles sont disponibles.</p>
+        </div>
+        <div class="dl-trust-box">
+          <h3>Protection des données</h3>
+          <p>Traitement conçu dans le respect des principes de confidentialité et de la Loi n° 09-08 relative à la protection des données personnelles.</p>
+        </div>
+        <div class="dl-trust-box">
+          <h3>Limites de la plateforme</h3>
+          <p>Dalil Legal fournit de l'information juridique générale. Pour tout litige ou dossier complexe, consultez un avocat ou un notaire qualifié.</p>
+        </div>
+        <div class="dl-trust-box">
+          <h3>Gouvernance &amp; Contact</h3>
+          <p>Consultez notre <a href="privacy.html" style="color:#B69A63;text-decoration:underline">politique de confidentialité</a>, nos <a href="terms.html" style="color:#B69A63;text-decoration:underline">conditions d'utilisation</a> ou <a href="contact.html" style="color:#B69A63;text-decoration:underline">contactez l'équipe</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer></footer>
@@ -176,11 +464,48 @@
 DalilApp.initHeader("home");
 DalilApp.initFooter();
 
-// If user is authenticated, hero button goes to chat; if not, to login
 const chatBtn = document.getElementById("btnHeroChat");
 if (chatBtn) {
-  chatBtn.href = DalilApp.getUser() ? "chat.html" : "login.html";
+  chatBtn.href = DalilApp.getUser() ? "chat.html" : "chat.html";
 }
+
+// Interactive Assistant Example Switcher (informational preview only)
+const EXAMPLES = [
+  {
+    q: "Quelles sont les règles du dépôt de garantie pour un bail d'habitation ?",
+    a: "<strong>Cadre juridique (Aperçu informatif) :</strong> En vertu de l'article 7 de la Loi n° 67-12 relative aux baux d'habitation, le dépôt de garantie ne peut excéder l'équivalent de deux mois de loyer et doit être restitué dans le délai légal suivant la restitution des clés. Pour une analyse de votre contrat spécifique, connectez-vous à l'assistant."
+  },
+  {
+    q: "كيفاش كيتحسب التعويض عن الطرد التعسفي في مدونة الشغل؟",
+    a: "<strong>إطار قانوني (نظرة توضيحية) :</strong> فمدونة الشغل (القانون 65-99)، التعويض عن الفصل التعسفي كيرتكز على الأقدمية والأجر (المواد 41 و52 و53) بالإضافة لتعويض الإشعار (المادة 43). هاد الجواب إخباري عام ومكيعوضش استشارة محامي."
+  },
+  {
+    q: "ما هي الوثائق المطلوبة لتأسيس شركة ذات مسؤولية محدودة SARL؟",
+    a: "<strong>إطار قانوني (نظرة توضيحية) :</strong> التأسيس كيتطلب الشهادة السلبية (OMPIC)، القانون الأساسي (Statuts)، عقد الكراء أو التوطين، والتسجيل فالسجل التجاري والضريبة المهنية عبر المركز الجهوي للاستثمار أو المنصة الرقمية."
+  }
+];
+
+document.querySelectorAll("#assistantExamples .dl-example-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#assistantExamples .dl-example-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const item = EXAMPLES[Number(btn.getAttribute("data-q"))] || EXAMPLES[0];
+    document.getElementById("previewQuestion").textContent = item.q;
+    document.getElementById("previewAnswer").innerHTML = item.a;
+  });
+});
+
+// Interactive Guide Category Filter
+document.querySelectorAll("#guideFilters .dl-filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#guideFilters .dl-filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const cat = btn.getAttribute("data-cat");
+    document.querySelectorAll("#guidesGrid .dl-guide-card").forEach((card) => {
+      card.style.display = cat === "all" || card.getAttribute("data-cat") === cat ? "flex" : "none";
+    });
+  });
+});
 </script>
 </body>
 </html>

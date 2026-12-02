@@ -20,8 +20,8 @@
   --c-text:      #1F1E1D;      /* Texte principal riche et lisible */
   --c-muted:     #6D6B66;      /* Texte secondaire */
   --c-light:     #9E9B94;      /* Métadonnées et notes */
-  --c-accent:    #A37A3E;      /* Or sobre et discret */
-  --c-accent-soft: rgba(163, 122, 62, 0.08);
+  --c-accent:    #C8A45C;      /* Jaune doré (Gold) */
+  --c-accent-soft: rgba(200, 164, 92, 0.12);
   --c-user-bubble: #F2EFEB;    /* Bulle utilisateur style Claude */
   --sb-width:    260px;
 }
@@ -851,6 +851,85 @@ textarea.claude-input::placeholder {
   .bot-action-footer,
   [dir="rtl"] .bot-action-footer { padding-left: 0; padding-right: 0; }
 }
+/* Clean Modern Chat Workspace Override (Gold Theme) */
+.chat-app { background: #FFFFFF !important; }
+.claude-sidebar {
+  width: 240px !important;
+  min-width: 240px !important;
+  background: #FAFAFA !important;
+  border-right: 1px solid #ECEAE4 !important;
+}
+.claude-main { background: #FFFFFF !important; }
+.claude-topbar {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #F1EFEA !important;
+  padding: 0.75rem 1.5rem !important;
+}
+.claude-scroll { background: #FFFFFF !important; }
+.welcome-screen {
+  max-width: 780px !important;
+  margin: 0 auto !important;
+  padding: 2.5rem 1.5rem 1.5rem !important;
+}
+.welcome-screen h2 {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: #17243A !important;
+  letter-spacing: -0.02em !important;
+}
+.starter-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 0.75rem !important;
+  margin-top: 1.5rem !important;
+}
+.starter-card {
+  background: #F8FAFC !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 12px !important;
+  padding: 1rem !important;
+  min-height: 118px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  transition: border-color 0.15s ease, background 0.15s ease !important;
+}
+.starter-card:hover {
+  border-color: #C8A45C !important;
+  background: #FBF8F1 !important;
+}
+.claude-composer {
+  background: #FFFFFF !important;
+  border-top: none !important;
+  padding: 0.75rem 1.5rem 1.25rem !important;
+}
+.composer-box-wrap { max-width: 760px !important; margin: 0 auto !important; }
+.composer-box {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+  padding: 0.85rem 1rem !important;
+}
+.composer-box:focus-within {
+  border-color: #C8A45C !important;
+  box-shadow: 0 4px 24px rgba(200, 164, 92, 0.16) !important;
+}
+.composer-send-btn {
+  background: #17243A !important;
+  color: #FFFFFF !important;
+  border-radius: 10px !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+.composer-send-btn:hover { background: #C8A45C !important; }
+@media (max-width: 900px) {
+  .starter-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 560px) {
+  .starter-grid { grid-template-columns: 1fr !important; }
+}
 </style>
 </head>
 <body>
@@ -863,8 +942,7 @@ textarea.claude-input::placeholder {
       <!-- Marque & Logo -->
       <div class="sidebar-header">
         <div class="sidebar-brand">
-          <img src="assets/logo.svg" alt="Dalil Legal">
-          <span>Dalil Legal</span>
+          <img src="assets/dalil-logo-banner.png" alt="Dalil Legal.ma" style="height:28px;width:auto;max-width:170px;object-fit:contain">
         </div>
       </div>
 
@@ -911,7 +989,10 @@ textarea.claude-input::placeholder {
           <div style="font-size:.85rem;font-weight:600;color:var(--c-muted)">Dalil Legal · Consultation en direct</div>
         </div>
 
-        <div class="topbar-actions">
+        <div class="topbar-actions" style="display:flex;align-items:center;gap:0.5rem">
+          <button class="topbar-action-btn" onclick="startNewChat()" style="width:auto;padding:0 0.85rem;background:#17243A;color:#FFFFFF;border-radius:8px;font-size:0.78rem;font-weight:600;gap:0.35rem;display:inline-flex;align-items:center">
+            <span>+ Nouvelle consultation</span>
+          </button>
           <button class="topbar-action-btn" onclick="copyLastAnswer()" title="Copier la dernière réponse">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
@@ -926,37 +1007,49 @@ textarea.claude-input::placeholder {
 
         <!-- ÉCRAN D'ACCUEIL PRÉSENTATION (visible quand aucun message) -->
         <div class="welcome-screen" id="welcomeScreen">
-          <div class="welcome-logo-wrap">
-            <img src="assets/logo.svg" alt="Dalil Legal">
+          <div style="margin-bottom:1.25rem;display:flex;justify-content:center">
+            <img src="assets/dalil-logo-banner.png" alt="Dalil Legal.ma" style="height:44px;width:auto;object-fit:contain">
           </div>
-          <h2>Cabinet Juridique Virtuel</h2>
-          <div class="user-greeting" id="heroGreeting">Bienvenue sur votre espace d'intelligence juridique</div>
+          <h2 style="font-size:1.65rem;color:#17243A;margin-bottom:0.35rem">Cabinet Juridique Virtuel</h2>
+          <div class="user-greeting" id="heroGreeting" style="color:#8A6A2A;font-weight:700">Bienvenue sur votre espace d'intelligence juridique</div>
           <p class="welcome-desc">
             Posez librement votre question juridique en Français, Darija ou Arabe. Dalil Legal analyse les textes de lois consolidés et la jurisprudence marocaine pour vous apporter une réponse rigoureuse et chiffrée.
           </p>
 
           <!-- Suggestions directes (exemples variés sans devoir choisir de loi) -->
-          <div class="starter-grid">
-            <div class="starter-card" onclick="useStarterCard('أريد نموذج وكالة لبيع سيارة كاملة البيانات بصيغة Word جاهزة للتوقيع')">
-              <div class="st-title" dir="rtl">📄 وكالة لبيع سيارة (تحميل Word)</div>
-              <div class="st-desc" dir="rtl">توليد مسودة وكالة مفوضة رسمية جاهزة للتحميل والتوقيع</div>
-            </div>
-
-            <div class="starter-card" onclick="useStarterCard('خدمت 5 سنوات كإطار براتب 12000 درهم وتم طردي تعسفيا، كم هي تعويضاتي بدقة حسب القانون؟')">
-              <div class="st-title" dir="rtl">⚖️ حساب تعويضات الطرد والأقدمية</div>
-              <div class="st-desc" dir="rtl">حساب الإشعار والفصل والضرر وفق مدونة الشغل (المادة 53) بالدرهم</div>
-            </div>
-
-            <div class="starter-card" onclick="useStarterCard('أريد نموذج عقد كراء شقة سكنية بسومة 4000 درهم مع تحديد شروط الضمانة والفسخ')">
-              <div class="st-title" dir="rtl">🏠 عقد كراء سكني (Loi 67-12)</div>
-              <div class="st-desc" dir="rtl">شروط الوديعة، الوجيبة الكرائية والتزامات المكري والمكتري</div>
-            </div>
-
-            <div class="starter-card" onclick="useStarterCard('Quelle est la procédure légale de licenciement pour faute grave selon l\'article 62 du Code du Travail marocain ?')">
-              <div class="st-title">🏢 Procédure d'écoute préalable (Art. 62)</div>
-              <div class="st-desc">Délai impératif de 8 jours (Loi 65-99), PV contradictoire et notification</div>
-            </div>
+      <div class="starter-grid">
+        <div class="starter-card" onclick="useStarterCard('أريد نموذج وكالة لبيع سيارة كاملة البيانات بصيغة Word جاهزة للتوقيع')">
+          <img src="assets/Legal documents.jfif" alt="Modèle juridique" style="width:100%;height:72px;object-fit:cover;border-radius:8px;margin-bottom:0.6rem">
+          <div class="st-title" dir="rtl">وكالة لبيع سيارة (تحميل Word)</div>
+          <div style="margin-top:auto;padding-top:0.5rem;color:#8A6A2A">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           </div>
+        </div>
+
+        <div class="starter-card" onclick="useStarterCard('خدمت 5 سنوات كإطار براتب 12000 درهم وتم طردي تعسفيا، كم هي تعويضاتي بدقة حسب القانون؟')">
+          <img src="assets/Moroccan courthouse.jfif" alt="Justice Maroc" style="width:100%;height:72px;object-fit:cover;border-radius:8px;margin-bottom:0.6rem">
+          <div class="st-title" dir="rtl">حساب تعويضات الطرد والأقدمية</div>
+          <div style="margin-top:auto;padding-top:0.5rem;color:#8A6A2A">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 8l-3 7h6l-3-7z"/><path d="M19 8l-3 7h6l-3-7z"/><path d="M3 21h18"/></svg>
+          </div>
+        </div>
+
+        <div class="starter-card" onclick="useStarterCard('أريد نموذج عقد كراء شقة سكنية بسومة 4000 درهم مع تحديد شروط الضمانة والفسخ')">
+          <img src="assets/Rental property.jfif" alt="Bail d'habitation" style="width:100%;height:72px;object-fit:cover;border-radius:8px;margin-bottom:0.6rem">
+          <div class="st-title" dir="rtl">عقد كراء سكني (Loi 67-12)</div>
+          <div style="margin-top:auto;padding-top:0.5rem;color:#8A6A2A">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+        </div>
+
+        <div class="starter-card" onclick="useStarterCard('Quelle est la procédure légale de licenciement pour faute grave selon l\'article 62 du Code du Travail marocain ?')">
+          <img src="assets/Business meeting.jfif" alt="Droit du travail" style="width:100%;height:72px;object-fit:cover;border-radius:8px;margin-bottom:0.6rem">
+          <div class="st-title">Procédure d'écoute préalable (Art. 62)</div>
+          <div style="margin-top:auto;padding-top:0.5rem;color:#8A6A2A">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+        </div>
+      </div>
 
           <div class="welcome-footer-tag">
             <span>Conformité CNDP · Loi 09-08</span>

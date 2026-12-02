@@ -707,6 +707,15 @@ const DalilApp = {
       return null;
     }
   },
+  getApiUrl() {
+    const meta = document.querySelector('meta[name="dalil-api-url"]');
+    return (
+      localStorage.getItem("dalil_api_url") ||
+      window.NEXT_PUBLIC_API_URL ||
+      (meta && meta.getAttribute("content")) ||
+      "http://localhost:8000"
+    ).replace(/\/+$/, "");
+  },
   getToken() {
     return localStorage.getItem("dalil_token") || "";
   },
@@ -751,13 +760,13 @@ const DalilApp = {
 
         <nav class="nav-links" id="mainNavLinks">
           <a class="nav-link ${activePage === 'home' ? 'active' : ''}" href="index.html" data-i18n="navHome">${t.navHome}</a>
-          ${user ? `<a class="nav-link ${activePage === 'chat' ? 'active' : ''}" href="chat.html" data-i18n="navChat" style="font-weight:700;color:var(--gold-d)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${t.navChat}</a>` : ''}
-          
+
           <div class="nav-item">
-            <span class="nav-link ${['travail', 'baux-hab', 'baux-com', 'famille', 'societes'].includes(activePage) ? 'active' : ''}">
-              <span data-i18n="navGuides">${t.navGuides}</span>
-            </span>
+            <a href="domaines.html" class="nav-link ${['domaines', 'travail', 'baux-hab', 'baux-com', 'famille', 'societes'].includes(activePage) ? 'active' : ''}">
+              <span>Domaines juridiques ▾</span>
+            </a>
             <div class="nav-dropdown">
+              <a href="domaines.html">Tous les domaines</a>
               <a href="droit-travail.html" data-i18n="navTravail">${t.navTravail}</a>
               <a href="baux-habitation.html" data-i18n="navBauxHab">${t.navBauxHab}</a>
               <a href="baux-commerciaux.html" data-i18n="navBauxCom">${t.navBauxCom}</a>
@@ -766,32 +775,18 @@ const DalilApp = {
             </div>
           </div>
 
-          <div class="nav-item">
-            <span class="nav-link ${['actes', 'tribunaux', 'lexique'].includes(activePage) ? 'active' : ''}">
-              <span data-i18n="navResources">${t.navResources}</span>
-            </span>
-            <div class="nav-dropdown">
-              <a href="modeles-actes.html" data-i18n="navActes">${t.navActes}</a>
-              <a href="tribunaux.html" data-i18n="navTribunaux">${t.navTribunaux}</a>
-              <a href="lexique.html" data-i18n="navLexique">${t.navLexique}</a>
-            </div>
-          </div>
-
-          <a class="nav-link ${activePage === 'tarifs' ? 'active' : ''}" href="tarifs.html" data-i18n="navTarifs">${t.navTarifs}</a>
+          <a class="nav-link ${activePage === 'guides' ? 'active' : ''}" href="guides.html">Guides &amp; Articles</a>
+          <a class="nav-link ${activePage === 'actes' ? 'active' : ''}" href="modeles-actes.html">Modèles de documents</a>
           <a class="nav-link ${activePage === 'apropos' ? 'active' : ''}" href="a-propos.html" data-i18n="navApropos">${t.navApropos}</a>
 
           <div class="mobile-nav-extras">
             <select class="lang-select" id="mobileLangSelect" aria-label="Langue">
-              <option value="fr" ${lang === 'fr' ? 'selected' : ''}>Français</option>
-              <option value="ary" ${lang === 'ary' ? 'selected' : ''}>الدارجة المغربية</option>
-              <option value="ar" ${lang === 'ar' ? 'selected' : ''}>العربية الفصحى</option>
-              <option value="en" ${lang === 'en' ? 'selected' : ''}>English</option>
+              <option value="fr" ${lang === 'fr' ? 'selected' : ''}>FR</option>
+              <option value="ar" ${lang === 'ar' ? 'selected' : ''}>AR</option>
+              <option value="ary" ${lang === 'ary' ? 'selected' : ''}>Darija</option>
             </select>
             <div class="mobile-auth-row">
               ${user ? `
-                <a class="btn btn-sm" href="chat.html" style="background:var(--gold-gradient);color:#fff;flex:1;justify-content:center">
-                  <span data-i18n="navChat">${t.navChat}</span>
-                </a>
                 <button class="btn btn-sm ghost" style="flex:1;justify-content:center" onclick="DalilApp.logout()">${t.logout}</button>
               ` : `
                 <a class="btn btn-sm ghost" style="flex:1;justify-content:center" href="login.html" data-i18n="login">${t.login}</a>
@@ -803,17 +798,12 @@ const DalilApp = {
 
         <div class="header-actions">
           <select class="lang-select" id="globalLangSelect" aria-label="Langue">
-            <option value="fr" ${lang === 'fr' ? 'selected' : ''}>Français</option>
-            <option value="ary" ${lang === 'ary' ? 'selected' : ''}>الدارجة المغربية</option>
-            <option value="ar" ${lang === 'ar' ? 'selected' : ''}>العربية الفصحى</option>
-            <option value="en" ${lang === 'en' ? 'selected' : ''}>English</option>
+            <option value="fr" ${lang === 'fr' ? 'selected' : ''}>FR</option>
+            <option value="ar" ${lang === 'ar' ? 'selected' : ''}>AR</option>
+            <option value="ary" ${lang === 'ary' ? 'selected' : ''}>Darija</option>
           </select>
-          <div id="globalAuthAction">
+          <div id="globalAuthAction" style="display:flex;align-items:center;gap:0.5rem">
             ${user ? `
-              <a class="btn btn-sm" href="chat.html" style="background:var(--gold-gradient);color:#fff">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span data-i18n="navChat">${t.navChat}</span>
-              </a>
               <span class="user-pill-badge">
                 <span class="user-dot"></span> ${esc(user.name || user.username || 'Compte')}
               </span>
@@ -881,52 +871,55 @@ const DalilApp = {
       <div class="footer-grid">
         <div class="footer-col">
           <div class="brand" style="margin-bottom:1rem">
-            <img src="assets/logo.svg" alt="Dalil Legal" style="height:30px;width:30px;object-fit:contain">
-            <b>Dalil Legal<span>${t.brandSubtitle}</span></b>
+            <img src="assets/logo.svg" alt="Dalil Legal" style="height:28px;width:28px;object-fit:contain">
+            <b>Dalil Legal<span>.ma</span></b>
           </div>
-          <p style="max-width:24rem;line-height:1.75;margin-bottom:1.5rem" data-i18n="footerDesc">${t.footerDesc}</p>
-          <span class="page-tag" style="margin:0" data-i18n="footerCert">${t.footerCert}</span>
+          <p style="max-width:24rem;line-height:1.7;margin-bottom:1rem" data-i18n="footerDesc">${t.footerDesc}</p>
+          <p style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">
+            Avertissement : Les informations publiées sur Dalil Legal ont un caractère purement informatif et ne remplacent pas l'avis d'un avocat inscrit au Barreau du Maroc.
+          </p>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footerColTools">${t.footerColTools}</h4>
+          <h4>À propos &amp; Contact</h4>
           <ul>
-            <li><a href="modeles-actes.html" data-i18n="navActes">${t.navActes}</a></li>
-            <li><a href="tribunaux.html" data-i18n="navTribunaux">${t.navTribunaux}</a></li>
-            <li><a href="lexique.html" data-i18n="navLexique">${t.navLexique}</a></li>
-            <li><a href="tarifs.html" data-i18n="navTarifs">${t.navTarifs}</a></li>
+            <li><a href="a-propos.html">À propos de Dalil Legal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+            <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footerColGuides">${t.footerColGuides}</h4>
+          <h4>Domaines juridiques</h4>
           <ul>
-            <li><a href="droit-travail.html" data-i18n="navTravail">${t.navTravail}</a></li>
-            <li><a href="baux-habitation.html" data-i18n="navBauxHab">${t.navBauxHab}</a></li>
-            <li><a href="baux-commerciaux.html" data-i18n="navBauxCom">${t.navBauxCom}</a></li>
-            <li><a href="droit-famille.html" data-i18n="navFamille">${t.navFamille}</a></li>
-            <li><a href="droit-societes.html" data-i18n="navSocietes">${t.navSocietes}</a></li>
+            <li><a href="domaines.html">Tous les domaines</a></li>
+            <li><a href="droit-travail.html">Droit du travail</a></li>
+            <li><a href="baux-habitation.html">Droit immobilier</a></li>
+            <li><a href="droit-famille.html">Droit de la famille</a></li>
+            <li><a href="droit-societes.html">Droit des sociétés</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footerColResources">${t.footerColResources}</h4>
+          <h4>Ressources</h4>
           <ul>
-            <li><a href="tribunaux.html" data-i18n="navTribunaux">${t.navTribunaux}</a></li>
-            <li><a href="lexique.html" data-i18n="navLexique">${t.navLexique}</a></li>
-            <li><a href="tarifs.html" data-i18n="navTarifs">${t.navTarifs}</a></li>
-            <li><a href="a-propos.html" data-i18n="navApropos">${t.navApropos}</a></li>
+            <li><a href="chat.html">Assistant juridique</a></li>
+            <li><a href="guides.html">Guides &amp; Articles</a></li>
+            <li><a href="modeles-actes.html">Modèles de documents</a></li>
+            <li><a href="tribunaux.html">Annuaire des tribunaux</a></li>
+            <li><a href="lexique.html">Lexique juridique</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footerColAccount">${t.footerColAccount}</h4>
+          <h4>Mentions légales</h4>
           <ul>
-            <li><a href="login.html" data-i18n="login">${t.login}</a></li>
-            <li><a href="register.html" data-i18n="register">${t.register}</a></li>
-            <li><a href="chat.html" data-i18n="navChat">${t.navChat}</a></li>
+            <li><a href="privacy.html">Politique de confidentialité</a></li>
+            <li><a href="terms.html">Conditions d'utilisation</a></li>
+            <li><a href="login.html">Connexion</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <div data-i18n="footerCopyright">${t.footerCopyright}</div>
-        <div data-i18n="footerLegalNotice">${t.footerLegalNotice}</div>
+        <div>© ${new Date().getFullYear()} Dalil Legal (dalillegal.ma) — Plateforme d'information juridique marocaine.</div>
+        <div>Information juridique · Ne constitue pas un conseil d'avocat.</div>
       </div>
     `;
   },

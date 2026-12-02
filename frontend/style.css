@@ -12,42 +12,46 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 
 :root {
-  /* --- PALETTE DE COULEURS ORIGINALE DE DALIL LEGAL (STRICTEMENT PRÉSERVÉE) --- */
+  /* --- PALETTE DALIL LEGAL — JAUNE DORÉ (GOLD) --- */
+  --burgundy: #C8A45C;
+  --burgundy-dark: #8A6A2A;
+  --burgundy-soft: rgba(200, 164, 92, 0.12);
+  --navy: #17243A;
+  --navy-light: #22334F;
+  --ivory: #FBF8F1;
   --gold: #C8A45C;
   --gold-d: #8A6A2A;
-  --gold-hover: #D4B26A;
+  --gold-hover: #A98538;
   --gold-light: #FBF8F1;
   --gold-badge: rgba(200, 164, 92, 0.12);
-  --gold-border: rgba(200, 164, 92, 0.28);
-  --gold-border-solid: #DFD5C0;
-  --gold-gradient: linear-gradient(135deg, #C8A45C 0%, #A98538 100%);
-  --gold-glow: rgba(200, 164, 92, 0.35);
+  --gold-border: rgba(200, 164, 92, 0.35);
+  --gold-border-solid: #E6DCC6;
+  --gold-gradient: #C8A45C;
+  --gold-glow: rgba(200, 164, 92, 0.25);
 
   --white: #FFFFFF;
-  --paper: #FAF8F5;
+  --paper: #F8F6F1;
   --paper-card: #FFFFFF;
-  --paper-warm: #F4EFE6;
-  --text: #0F172A;
-  --text-muted: #475569;
-  --text-light: #8A92A0;
-  --line: #EBE7DE;
-  --line-subtle: #F2EFE8;
+  --paper-warm: #F1EDE4;
+  --text: #17243A;
+  --text-muted: #687386;
+  --text-light: #687386;
+  --line: #E2DDD4;
+  --line-subtle: #EDE9E0;
 
-  /* --- FORLIK SHAPE LANGUAGE & ELEVATION --- */
-  --radius-xs: 8px;
-  --radius-sm: 14px;
-  --radius-md: 20px;
-  --radius-lg: 28px;
-  --radius-xl: 36px;
-  --radius-pill: 999px;
+  /* --- SHARP EDITORIAL SHAPE LANGUAGE (NO PILL BLOAT) --- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-pill: 6px;
 
-  /* Ombrages Forlik avec lueur subtile or */
-  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 0 0 1px var(--line-subtle);
-  --shadow-md: 0 10px 25px -8px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(200, 164, 92, 0.16);
-  --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(200, 164, 92, 0.22);
-  --shadow-float: 0 20px 45px -15px rgba(200, 164, 92, 0.25), 0 0 0 1px rgba(200, 164, 92, 0.3);
+  --shadow-sm: 0 1px 2px rgba(23, 36, 58, 0.05);
+  --shadow-md: 0 4px 12px rgba(23, 36, 58, 0.06);
+  --shadow-lg: 0 8px 24px rgba(23, 36, 58, 0.08);
+  --shadow-float: 0 12px 28px rgba(23, 36, 58, 0.10);
 
-  /* Easing Forlik */
   --ease-forlik: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -133,58 +137,56 @@ button, input, select, textarea {
 }
 
 .btn:hover {
-  background: linear-gradient(135deg, #D4B26A 0%, #B89240 100%);
-  box-shadow: 0 14px 28px -8px rgba(200, 164, 92, 0.6);
-  transform: translateY(-2px);
+  background: var(--burgundy-dark);
+  border-color: var(--burgundy-dark);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .btn.ghost {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--gold-border);
-  color: var(--text) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  backdrop-filter: blur(8px);
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  color: var(--navy) !important;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn.ghost:hover {
-  background: var(--gold-light);
-  border-color: var(--gold);
-  color: var(--gold-d) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px -8px rgba(200, 164, 92, 0.3);
+  background: var(--ivory);
+  border-color: var(--burgundy);
+  color: var(--burgundy) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-sm {
-  min-height: 2.2rem;
-  padding: 0 1.15rem;
+  min-height: 2.25rem;
+  padding: 0 1rem;
   font-size: 0.82rem;
 }
 
 /* ==========================================================================
-   NAVIGATION — Forlik Floating Pill Navbar (.fl-nav)
+   NAVIGATION — Crisp Sticky Top Bar (Bloomberg / Linear Style)
    ========================================================================== */
 header {
   flex: none;
   position: sticky;
-  top: 12px;
+  top: 0;
   z-index: 100;
-  width: calc(100% - 24px);
-  max-width: 1380px;
-  margin: 12px auto 0;
-  height: 60px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.82);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  backdrop-filter: blur(20px) saturate(1.5);
-  border: 1px solid rgba(200, 164, 92, 0.28);
-  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  height: 64px;
+  border-radius: 0;
+  background-color: #FFFFFF;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
   display: flex;
   align-items: center;
-  transition: all 0.35s ease;
 }
 
 .header-inner {
@@ -192,13 +194,15 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0 12px 0 22px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
   width: 100%;
   height: 100%;
 }
 
 [dir="rtl"] .header-inner {
-  padding: 0 22px 0 12px;
+  padding: 0 1.5rem;
 }
 
 .brand {
@@ -1722,5 +1726,630 @@ footer {
 @media (max-width: 600px) {
   .hero-iphone-img {
     max-width: 240px;
+  }
+}
+
+
+/* ==========================================================================
+   DALIL LEGAL — REDESIGNED LEGALTECH SAAS SECTIONS (BLOOMBERG / LINEAR / STRIPE)
+   ========================================================================== */
+
+body {
+  background: var(--ivory);
+  color: var(--navy);
+}
+
+.dl-section {
+  padding: 4.5rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.dl-section-white {
+  background: #FFFFFF;
+}
+
+.dl-section-ivory {
+  background: var(--ivory);
+}
+
+.dl-section-navy {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.dl-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.dl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 0.75rem;
+}
+
+.dl-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  background: var(--burgundy);
+}
+
+.dl-section-navy .dl-eyebrow {
+  color: var(--gold);
+}
+
+.dl-section-navy .dl-eyebrow::before {
+  background: var(--gold);
+}
+
+.dl-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.dl-section-title {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.dl-section-navy .dl-section-title {
+  color: #FFFFFF;
+}
+
+.dl-section-sub {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  max-width: 42rem;
+  margin-top: 0.5rem;
+}
+
+.dl-section-navy .dl-section-sub {
+  color: #CBD5E1;
+}
+
+/* B. Hero Split Layout */
+.dl-hero {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--line);
+  padding: 4rem 1.5rem 4.5rem;
+}
+
+.dl-hero-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.dl-hero-title {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--navy);
+  margin-bottom: 1.15rem;
+}
+
+.dl-hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 36rem;
+  margin-bottom: 1.75rem;
+}
+
+.dl-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.dl-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.dl-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.dl-trust-item svg {
+  color: var(--burgundy);
+}
+
+.dl-hero-visual {
+  position: relative;
+}
+
+.dl-hero-frame {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--navy);
+  aspect-ratio: 4 / 3;
+}
+
+.dl-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dl-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 36, 58, 0.08) 0%, rgba(23, 36, 58, 0.72) 100%);
+}
+
+.dl-floating-card {
+  position: absolute;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--burgundy);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shadow-lg);
+  max-width: 260px;
+}
+
+.dl-floating-card--bottom {
+  bottom: 1.25rem;
+  left: 1.25rem;
+}
+
+.dl-floating-card--top {
+  top: 1.25rem;
+  right: 1.25rem;
+  border-left-color: var(--gold);
+}
+
+.dl-floating-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.dl-floating-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: 0.2rem;
+}
+
+/* C. 8 Legal Domains Grid */
+.dl-domains-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.dl-domain-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dl-domain-card:hover {
+  border-color: var(--burgundy);
+  box-shadow: var(--shadow-md);
+}
+
+.dl-domain-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--navy);
+  overflow: hidden;
+}
+
+.dl-domain-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dl-domain-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(23, 36, 58, 0.55) 100%);
+}
+
+.dl-domain-badge {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.75rem;
+  z-index: 2;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(182, 154, 99, 0.5);
+}
+
+.dl-domain-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.dl-domain-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.dl-domain-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background: var(--burgundy-soft);
+  color: var(--burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dl-domain-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.dl-domain-desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.dl-domain-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--burgundy);
+  margin-top: 0.35rem;
+}
+
+.dl-domain-link:hover {
+  text-decoration: underline;
+}
+
+/* D. AI Legal Assistant Preview */
+.dl-assistant-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.dl-lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+
+.dl-lang-pill {
+  border: 1px solid var(--line);
+  background: var(--ivory);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+}
+
+.dl-example-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.dl-example-btn {
+  text-align: start;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: border-color 0.2s ease;
+}
+
+.dl-example-btn:hover,
+.dl-example-btn.active {
+  border-color: var(--burgundy);
+  background: var(--ivory);
+}
+
+.dl-chat-preview {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.dl-chat-preview-bar {
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.dl-chat-preview-body {
+  padding: 1.25rem;
+  background: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dl-chat-q {
+  align-self: flex-end;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  max-width: 85%;
+}
+
+.dl-chat-a {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--burgundy);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--navy);
+}
+
+.dl-disclaimer-box {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(182, 154, 99, 0.5);
+  background: rgba(182, 154, 99, 0.08);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  color: var(--navy);
+}
+
+/* E. Editorial Legal Guides */
+.dl-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.dl-filter-btn {
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dl-filter-btn.active,
+.dl-filter-btn:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #FFFFFF;
+}
+
+.dl-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.dl-guide-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dl-guide-thumb {
+  aspect-ratio: 16 / 9;
+  background: var(--ivory);
+  overflow: hidden;
+}
+
+.dl-guide-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dl-guide-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.dl-guide-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.dl-guide-cat {
+  color: var(--burgundy);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* F. Document Generator */
+.dl-docs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.dl-doc-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dl-doc-card:hover {
+  border-color: var(--burgundy);
+}
+
+/* G. How It Works */
+.dl-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.dl-step-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--burgundy);
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+.dl-step-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--burgundy);
+  margin-bottom: 0.65rem;
+}
+
+/* H. Trust & Transparency */
+.dl-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.dl-trust-box {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 1.35rem;
+}
+
+.dl-trust-box h3 {
+  color: #FFFFFF;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.dl-trust-box p {
+  color: #CBD5E1;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .dl-domains-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dl-docs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dl-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .dl-hero-grid,
+  .dl-assistant-grid,
+  .dl-guides-grid,
+  .dl-steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .dl-floating-card--top {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .dl-domains-grid,
+  .dl-docs-grid,
+  .dl-trust-grid {
+    grid-template-columns: 1fr;
+  }
+  .dl-section {
+    padding: 3rem 1rem;
+  }
+  .dl-hero {
+    padding: 2.5rem 1rem 3rem;
   }
 }
