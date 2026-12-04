@@ -50,7 +50,7 @@ class Settings(BaseSettings):
                 if cleaned and cleaned not in origins:
                     origins.append(cleaned)
         if not self.is_production:
-            for local in ("http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5500"):
+            for local in ("https://dalillegal-frontend-two.vercel.app", "http://127.0.0.1:3000", "http://localhost:5500"):
                 if local not in origins:
                     origins.append(local)
         return origins

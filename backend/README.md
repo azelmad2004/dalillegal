@@ -20,7 +20,7 @@ copy .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-Open Swagger UI at `http://localhost:8000/docs` and ReDoc at `http://localhost:8000/redoc`.
+Open Swagger UI at `https://dalillegal.vercel.app/docs` and ReDoc at `https://dalillegal.vercel.app/redoc`.
 
 ## Database & Supabase Setup
 1. Create a Supabase project and copy `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY` into `.env`.

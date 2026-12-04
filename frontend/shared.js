@@ -713,7 +713,7 @@ const DalilApp = {
       localStorage.getItem("dalil_api_url") ||
       window.NEXT_PUBLIC_API_URL ||
       (meta && meta.getAttribute("content")) ||
-      "https://dalillegal-frontend-two.vercel.app"
+      "https://dalillegal.vercel.app"
     ).replace(/\/+$/, "");
   },
   getToken() {
