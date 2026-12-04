@@ -1592,9 +1592,7 @@ async function handleSend() {
       lang: autoLang
     });
 
-    const apiBase = (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '8000')) 
-      ? 'https://dalillegal.vercel.app' 
-      : '';
+    const apiBase = DalilApp.getApiUrl();
 
     let resp = await fetch(apiBase + '/api/chat', { method: 'POST', headers, body });
     if (!resp.ok && resp.status === 404) {
