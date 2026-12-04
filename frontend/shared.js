@@ -717,7 +717,7 @@ const DalilApp = {
     ).replace(/\/+$/, "");
   },
   getToken() {
-    return localStorage.getItem("dalil_token") || "";
+    return localStorage.getItem("dalgit add .il_token") || "";
   },
   logout() {
     localStorage.removeItem("dalil_token");
